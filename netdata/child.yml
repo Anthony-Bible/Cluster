@@ -43,8 +43,6 @@ tag:
         expr: '{{ and (eq .Port "80" "8080") (glob .Image "**/lighttpd2*") }}'
       - tags: logstash
         expr: '{{ and (eq .Port "9600") (glob .Image "logstash*" "**/logstash*") }}'
-      - tags: mysql
-        expr: '{{ and (eq .Port "3306") (glob .Image "mysql*" "**/mysql*" "mariadb*" "**/mariadb*") }}'
       - tags: nginx
         expr: '{{ and (eq .Port "80" "8080") (glob .Image "nginx*" "**/nginx*" "*mysite*" **/mysite*" "mysite*") }}'
       - tags: openvpn
@@ -174,11 +172,6 @@ build:
           - module: logstash
             name: logstash-{{.TUID}}
             url: http://{{.Address}}
-      - selector: mysql
-        template: |
-          - module: mysql
-            name: mysql-{{.TUID}}
-            dsn: 'netdata@tcp({{.Address}})/'
       - selector: nginx
         template: |
           - module: nginx
