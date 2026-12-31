@@ -26,7 +26,7 @@ resource "google_container_node_pool" "pool_c4d" {
     spot         = true
 
     disk_type    = "hyperdisk-balanced"
-    disk_size_gb = 20
+    disk_size_gb = 50
 
     service_account = "default"
     oauth_scopes = [
