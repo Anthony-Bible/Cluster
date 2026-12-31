@@ -21,7 +21,7 @@ resource "google_container_node_pool" "pool_c4d" {
   }
 
   node_config {
-    machine_type = "c4d-standard-2"
+    machine_type = "c3d-highcpu-4"
     image_type   = "COS_CONTAINERD"
     spot         = true
 
